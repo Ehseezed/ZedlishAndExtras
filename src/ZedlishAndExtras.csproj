@@ -1,0 +1,54 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>netstandard2.1</TargetFramework>
+		<LangVersion>preview</LangVersion>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="BepInEx.Analyzers" Version="1.0.*">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+		<PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.3">
+		  <PrivateAssets>all</PrivateAssets>
+		  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+
+		<PackageReference Include="BepInEx.Core" Version="5.4.21" />
+
+		<PackageReference Include="Goorakh-Quality" Version="0.7.8" Publicize="true" />
+
+		<PackageReference Include="MonoDetour" Version="0.7.15" />
+
+		<PackageReference Include="MonoDetour.HookGen" Version="0.7.14" />
+
+		<PackageReference Include="R2API.Items" Version="1.0.*" />
+		<PackageReference Include="R2API.Language" Version="1.0.*" />
+		<PackageReference Include="R2API.Sound" Version="1.0.*" />
+		<PackageReference Include="R2API.Animations" Version="1.2.1" />
+		<PackageReference Include="R2API.Prefab" Version="1.1.1" />
+		<PackageReference Include="Rune580.Mods.RiskOfRain2.RiskOfOptions" Version="2.8.5" />
+		<PackageReference Include="score-MiscFixes" Version="1.5.9" />
+
+		<PackageReference Include="UnityEngine.Modules" Version="2021.3.33" IncludeAssets="compile" />
+		<PackageReference Include="RiskOfRain2.GameLibs" Version="1.4.1.0-r.0" />
+		<PackageReference Include="MMHOOK.RoR2" Version="2025.12.9" NoWarn="NU1701" />
+	</ItemGroup>
+
+	<Target Name="StageBuildOutput" AfterTargets="Build" Condition="'$(DesignTimeBuild)' != 'true'">
+		<PropertyGroup>
+			<RepositoryRoot>$(MSBuildProjectDirectory)/..</RepositoryRoot>
+			<ThunderstorePluginDirectory>$(RepositoryRoot)/Thunderstore/plugins</ThunderstorePluginDirectory>
+			<SoundBankSource>$(RepositoryRoot)/WwiseProject/Zedlish_Audio_Replacements/GeneratedSoundBanks/Windows/Zedlish_Audio_Replacements.bnk</SoundBankSource>
+		</PropertyGroup>
+		<Error Condition="!Exists('$(SoundBankSource)')" Text="Required generated Wwise SoundBank not found: $(SoundBankSource)"/>
+		<MakeDir Directories="$(ThunderstorePluginDirectory)"/>
+		<Delete Files="$(ThunderstorePluginDirectory)/JadeElephant.mp3;$(ThunderstorePluginDirectory)/JadeElephant.wav;$(ThunderstorePluginDirectory)/zedlish_audio.bundle"/>
+		<Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ThunderstorePluginDirectory)"/>
+		<Copy SourceFiles="$(RepositoryRoot)/Zedlish.language" DestinationFolder="$(ThunderstorePluginDirectory)"/>
+		<Copy SourceFiles="$(SoundBankSource)" DestinationFiles="$(TargetDir)Zedlish_Audio_Replacements.sound"/>
+		<Copy SourceFiles="$(SoundBankSource)" DestinationFiles="$(ThunderstorePluginDirectory)/Zedlish_Audio_Replacements.sound"/>
+	</Target>
+</Project>

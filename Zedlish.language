@@ -1,0 +1,138 @@
+{
+  "strings": {
+    "BROTHER_BODY_NAME": "Big M",
+
+    "CUTSCENE_INTRO_FLAVOR_1": "UES 'Family Ride Home'",
+    "CUTSCENE_INTRO_FLAVOR_2": "Last known coordinates of the UES 'Aspirations'",
+    "CUTSCENE_INTRO_SUBTITLE_1": "We're here, Big T. The distress beacon came from this exact coordinate.",
+    "CUTSCENE_INTRO_SUBTITLE_3": "Any visuals on the Aspirations?",
+    "CUTSCENE_INTRO_SUBTITLE_4": "No ma'am... just debris.",
+    "CUTSCENE_INTRO_SUBTITLE_5": "Any signs of Hopes?",
+    "CUTSCENE_INTRO_SUBTITLE_6": "....No ma'am. Scanner is dark.",
+    "CUTSCENE_INTRO_SUBTITLE_7": "Ma'am... the distress beacon. It mentioned... it mentioned a lot.",
+    "CUTSCENE_INTRO_SUBTITLE_8": "Lunarians, and fighting, and...",
+    "CUTSCENE_INTRO_SUBTITLE_9": "...Ma'am... do you think we're ready?",
+    "CUTSCENE_INTRO_SUBTITLE_10": "Ma'am?",
+
+    "PORTAL_STORM_OPEN": "<style=cWorldEvent>Petra beckons.</style>",
+    "PORTAL_STORM_WILL_OPEN": "<style=cWorldEvent>You hear bones rattling.</style>",
+    "SHRINE_HALCYONITE_CONTEXT": "Pray to Wario",
+    "SHRINE_REBIRTH_NAME": "Shrine of Goop",
+
+    "ACCESSCODES_PORTAL_CONTEXT": "Family Ride?",
+    "ACCESSCODES_PORTAL_NAME": "Minecart",
+    "ACCESSCODES_PORTAL_WILL_OPEN": "<style=cWorldEvent>Preparing trip..</style>",
+    "ACCESSCODES_SPAWNED": "<style=cWorldEvent>Family Detected..</style>",
+    "BAZAAR_SEER_CONDUITCANYON": "<style=cWorldEvent>You dream of a family ride home.</style>",
+    "MAP_CONDUITCANYON_SUBTITLE": "Family Ride Home From",
+    "PORTAL_EYEPORTAL_CONTEXT": "Continue Riding?",
+    "PORTAL_EYEPORTAL_NAME": "Ride Home",
+    "PORTAL_SOLUSSHOP_CONTEXT": "Ride Home",
+    "PORTAL_SOLUSSHOP_OPEN": "<style=cWorldEvent>The Family Ride Beckons..</style>",
+    "PORTAL_SOLUSSHOP_WILL_OPEN": "<style=cWorldEvent>A minecart appears..</style>",
+    "PORTAL_SOLUSWEB_CONTEXT": "Ride Further?",
+    "SOLUSHEART_OFFERING_ACCEPT": "Fishing Trip",
+
+    "GAME_RESULT_SACRIFICE_BAD": "What were you expecting",
+    "GAME_RESULT_SACRIFICE_GOOD": "Pit.. SKIP!",
+    "PLAYER_DEATH_QUOTE_SACRIFICE": "{0} tried to pit skip.",
+    "PLAYER_DEATH_QUOTE_SACRIFICE_2P": "You try to to pit skip.",
+    "REAPERBOSS_SPAWN2": "Come, supplicant. Let us pit.. skip!",
+
+    "QUEST_TRIAL_TIME": "In",
+    "TRIALGONG_CONTEXT": "Gong ({0})",
+    "OBJECTIVE_SELFDESTRUCT_ESCAPE" : "Imminent",
+
+    "ITEM_INCREASEDDIFFICULTY_NAME": "Anyone else hear that?",
+    "ITEM_MIMICRY_NAME": "Hex of Starving White Woman",
+
+    "BAZAAR_SEER_GOLDSHORES": "<style=cWorldEvent>You dream of smiles that don't quite reach the eyes.</style>",
+    "PORTAL_GOLDSHORES_OPEN": "<style=cWorldEvent>A golden portal appears..</style>",
+    "PORTAL_GOLDSHORES_CONTEXT": ":)",
+    "PORTAL_GOLDSHORES_NAME": ":) Portal",
+
+    "PORTAL_SHOP_NAME": "Rhaikos Portal",
+
+    "FRIENDUNIT_BODY_NAME": "Little Reddit",
+
+
+    "ITEM_DEATHMARK_DESC": "insert bad to the bone riff here",
+    "ITEM_DEATHMARK_NAME": "Skrull's Skull",
+    "ITEM_DEATHMARK_PICKUP": "Enemies with <style=cIsDamage>4</style> or more debuffs are <style=cIsDamage>marked for skeleton divine death blast</style>, taking <style=cIsDamage>bonus damage</style>.",
+
+    "ITEM_BONUSHEALTHBOOST_PICKUP": "We all get a little starving sometimes",
+
+    "ITEM_RECHARGEABLEJUMP_NAME": "Mother 2 Vessel",
+
+    "ITEM_BONUSGOLDPACKONKILL_NAME": "Ghore's Tome",
+    "ITEM_BONUSGOLDPACKONKILL_PICKUP": "Happy Birthday Ghore",
+
+    "EQUIPMENT_GAINARMOR_PICKUP" : "Address Me",
+    "EQUIPMENT_GAINARMOR_DESC" : "When I look into the jade lakeside <style=cIsDamage>My darkened silhouette is all that I can see</style> But soon I'll shine, just as bright as you.. <style=cIsHealing>And then you'll see me</style>.",
+
+    "BODY_MODIFIER_GUMMYCLONE": "Gumi {0}",
+    "EQUIPMENT_GUMMYCLONE_PICKUP" : "She still talks about you, you know.",
+    "EQUIPMENT_GUMMYCLONE_DESC" : "Though be it far <style=cIsDamage>I'll mend your heart </style> My stitches will heal your scars <style=cIsHealing>And so will my light brighten your star</style>. Your truest self <style=cIsUtility>woven into a spell</style>",
+
+    "BLOCKED_DAMAGE_HITMARKER": "This time I'm really gonna do it",
+
+    "EXTRALIFEVOID_REVIVED_EFFECT": "Death Skip..?",
+    "EXTRALIFE_REVIVED_EFFECT": "Death Skip!",
+    "IMMUNE_TO_DAMAGE_HITMARKER": "Don't Care, Didn't Ask",
+
+    "PLAYER_PICKUP": "<style=cEvent>Check out what {0} bought [{1}{2}]</style>",
+    "PLAYER_PICKUP_2P": "<style=cEvent>I bought this [{1}{2}]</style>",
+    "PLAYER_PING_INTERACTABLE": "<style=cIsDamage>Check out what {0} found: {1}.</style>",
+    "PLAYER_PING_INTERACTABLE_WITH_COST": "<style=cIsDamage>Check out what {0} found: {1} ({2}).</style>",
+
+    "SHRINE_CHANCE_FAIL_MESSAGE_2P": "<style=cShrine>Fuck you</color>",
+    "SHRINE_CHANCE_FAIL_MESSAGE": "<style=cShrine>{0} grabs a patch from their robe of useful items and receives a tool of their choosing.</color>",
+
+    "ELITE_MODIFIER_AURELIONITEAFFIX": "Wario {0}",
+    "ELITE_MODIFIER_LIGHTNING": "Rhaikos {0}",
+
+    "OBJECTIVE_MOON_BATTERY_MISSION": "Pillar <style=cLunarObjective>Skip!</style> (0/1)",
+
+    "SHRINE_BOSS_USE_MESSAGE_2P": "<style=cShrine>You see that mountain.. you can climb it.</color>",
+    "SHRINE_BOSS_USE_MESSAGE": "<style=cShrine>{0} had better not have asked permission to do this..</color>",
+
+    "MAGMAWORM_BODY_NAME": "Burrowing Snagret",
+    "MAGMAWORM_BODY_SUBTITLE": "Always Bet On",
+    "ELECTRICWORM_BODY_NAME": "Pileated Snagret",
+    "ELECTRICWORM_BODY_SUBTITLE": "At Least its not the Burrowing Snarrow",
+    "GILDEDWURM_BODY_NAME": "Burrowing Snnarows",
+    "ITEM_WYRMONHIT_NAME": "Sautéed Snagrets",
+
+    "ITEM_FIRERING_PICKUP": "Reminds you of a particular changeling..",
+    "ITEM_ICERING_PICKUP": "Reminds you of a particular half-tiefling..",
+    "ITEM_ELEMENTALRINGVOID_NAME": "Tumi's Band",
+    "ITEM_ELEMENTALRINGVOID_PICKUP": "I can't hide this one in the pickup description cause nobody would ever see it cause this item sucks.",
+
+
+    "ITEM_HEALINGPOTION_NAME": "John's Power Elixir",
+    "ITEM_HEALINGPOTIONCONSUMED_NAME": "John's Empty Bottle",
+    "ITEM_HEALINGPOTIONCONSUMED_PICKUP": "An empty container for a John's Elixir. Does nothing.",
+    "ITEM_HEALINGPOTIONCONSUMED_DESC": "An empty container for a John's Elixir. Does nothing.",
+
+    "ITEM_DAGGER_PICKUP": "I've got to at least make you waste a bomb before the mistress gets mad at me..",
+
+    "ITEM_CRITGLASSESVOID_PICKUP": "Gain a 0.5% chance to <style=cIsDamage>send a</style> <style=cIsDamage>non-Boss enemy</style> <style=cIsDamage>directly to hell</style>. <style=cIsVoid>Corrupts all Lens-Maker's Glasses</style>.",
+    "ITEM_CRITGLASSESVOID_DESC": "Your attacks have a <style=cIsDamage>0.5%</style> <style=cStack>(+0.5% per stack)</style> chance to <style=cIsDamage>send a</style> <style=cIsDamage>non-Boss enemy</style> <style=cIsDamage>directly to hell</style>. <style=cIsVoid>Corrupts all Lens-Maker's Glasses</style>.",
+
+    "ITEM_COOKEDSTEAK_PICKUP": "Gain 50 max health plus a percentage of your max health. Cooked to perfection using a regular frying pan.",
+    "ITEM_COOKEDSTEAK_LORE": "<style=cMono>Welcome to DataScraper (v3.1.53 \u2013 beta branch) \r\n$ Scraping memory... done. \r\n$ Resolving... done. \r\n$ Combing for relevant data... done. \r\nComplete! \r\nPrinting recipe... </style>\r\n\r\nRecipe #060550016 - Saturnian Filet Mignon\r\n\r\nIngredients:\r\n     > 1 2kg cut of Saturnian Bison Meat (no additives used)\r\n     > 1 Tablespoon of Garnish (your choice)\r\n     > 1 liter of Glazing (your choice)\r\n\r\nInstructions:\r\n     > Prepare the steak for cooking. Mash the steak to bring out flavor. Once prepared, place on cast iron skillet at a temperature of 350 degrees fahrenheit. For medium-rare, cook both sides at even temperature for 5 minutes. For other consistencies, refer to Recipe #050123792 for more information. Once your steak is thoroughly cooked, it should have a gold-brown color and minimal charring. Sprinkle garnish and glaze steak appropriately.",
+
+    "ITEM_MOVESPEEDONKILL_NAME": "Green Scrap",
+    "ITEM_MOVESPEEDONKILL_PICKUP": "To be scrapped posthaste",
+
+    "BROTHER_BODY_LORE": "They knew to stay away from the wells - but they were just kids. And they just wanted to know.\r\n\r\nThey threw in dirt and stone and kifruit and starseed, watching as they collapsed. Thorp! The gravity wells would swallow up anything. Glass and mud and silver. Wind. Heat. Pulsar radiation.\r\n\r\nAnd when his brother wasn\u2019t watching, Mithrix would throw in snagrets. Thorp! But only when he wasn\u2019t watching. You see, his brother loved snagrets. It would make him sad. But Mithrix didn\u2019t care much about snagrets. He was just curious.\r\n\r\nBut one time, his brother was watching. And his brother loved snagrets.\r\n",
+
+    "ITEM_PRIMARYSKILLSHURIKEN_NAME": "Foolish Samurai Warrior",
+    "ITEM_PRIMARYSKILLSHURIKEN_PICKUP": "Activating your Primary expels a Foolish Samurai Warrior. Recharges over time.",
+    "ITEM_PRIMARYSKILLSHURIKEN_DESC": "Activating your <style=cIsUtility>Primary skill</style> also throws a <style=cIsDamage>Foolish Samurai Warrior</style> that deals <style=cIsDamage>400%</style> <style=cStack>(+100% per stack)</style> base damage. You can hold up to <style=cIsUtility>3</style> <style=cStack>(+1 per stack)</style> <style=cIsDamage>Foolish Samurai Warriors</style> which all reload over <style=cIsUtility>10</style> seconds.",
+
+    "PORTAL_MS_OPEN" : "<style=cWorldEvent>The black winds howl..</style>",
+    "PORTAL_MYSTERYSPACE_CONTEXT": "One among you..",
+    "MAP_MYSTERYSPACE_SUBTITLE" :"will shortly perish."
+  }
+}
