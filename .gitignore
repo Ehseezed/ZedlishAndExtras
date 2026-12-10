@@ -1,0 +1,18 @@
+/src/bin/
+/src/obj/
+/netstandard2.1/
+
+/WwiseProject/*
+!/WwiseProject/Zedlish_Audio_Replacements/
+/WwiseProject/Zedlish_Audio_Replacements/*
+!/WwiseProject/Zedlish_Audio_Replacements/GeneratedSoundBanks/
+/WwiseProject/Zedlish_Audio_Replacements/GeneratedSoundBanks/*
+!/WwiseProject/Zedlish_Audio_Replacements/GeneratedSoundBanks/Windows/
+/WwiseProject/Zedlish_Audio_Replacements/GeneratedSoundBanks/Windows/*
+!/WwiseProject/Zedlish_Audio_Replacements/GeneratedSoundBanks/Windows/Zedlish_Audio_Replacements.bnk
+
+/.idea/
+/Wwise Launcher.desktop
+
+/Thunderstore/plugins/
+/Thunderstore/Archive.zip
