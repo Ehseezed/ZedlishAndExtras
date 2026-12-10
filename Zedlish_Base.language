@@ -109,10 +109,11 @@
     "ITEM_ELEMENTALRINGVOID_PICKUP": "I can't hide this one in the pickup description cause nobody would ever see it cause this item sucks.",
 
 
-    "ITEM_HEALINGPOTION_NAME": "John's Power Elixir",
+    "ITEM_HEALINGPOTION_NAME": "John's Power Elixir{SPECIAL0}",
+    "ITEM_HEALINGPOTION_PICKUP": "Receive an instant heal at low health. Consumed on use.",
     "ITEM_HEALINGPOTIONCONSUMED_NAME": "John's Empty Bottle",
-    "ITEM_HEALINGPOTIONCONSUMED_PICKUP": "An empty container for a John's Elixir. Does nothing.",
-    "ITEM_HEALINGPOTIONCONSUMED_DESC": "An empty container for a John's Elixir. Does nothing.",
+    "ITEM_HEALINGPOTIONCONSUMED_PICKUP": "An empty container for a John's Elixir. {SPECIAL1}.",
+    "ITEM_HEALINGPOTIONCONSUMED_DESC": "An empty container for a John's Elixir. {SPECIAL1}.",
 
     "ITEM_DAGGER_PICKUP": "I've got to at least make you waste a bomb before the mistress gets mad at me..",
 
@@ -133,6 +134,8 @@
 
     "PORTAL_MS_OPEN" : "<style=cWorldEvent>The black winds howl..</style>",
     "PORTAL_MYSTERYSPACE_CONTEXT": "One among you..",
-    "MAP_MYSTERYSPACE_SUBTITLE" :"will shortly perish."
+    "MAP_MYSTERYSPACE_SUBTITLE" :"will shortly perish.",
+
+    "ITEM_SPEEDONPICKUP_NAME": "Shiny Acquisition Tendency"
   }
 }

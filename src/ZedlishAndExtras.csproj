@@ -42,12 +42,15 @@
 			<RepositoryRoot>$(MSBuildProjectDirectory)/..</RepositoryRoot>
 			<ThunderstorePluginDirectory>$(RepositoryRoot)/Thunderstore/plugins</ThunderstorePluginDirectory>
 			<SoundBankSource>$(RepositoryRoot)/WwiseProject/Zedlish_Audio_Replacements/GeneratedSoundBanks/Windows/Zedlish_Audio_Replacements.bnk</SoundBankSource>
+			<LocalModDirectory>$(HOME)/.local/share/com.kesomannen.gale/riskofrain2/profiles/vanilla compat/BepInEx/plugins/Zedlish_Lang_Replacement/</LocalModDirectory>
 		</PropertyGroup>
 		<Error Condition="!Exists('$(SoundBankSource)')" Text="Required generated Wwise SoundBank not found: $(SoundBankSource)"/>
 		<MakeDir Directories="$(ThunderstorePluginDirectory)"/>
+		<MakeDir Directories="$(LocalModDirectory)"/>
 		<Delete Files="$(ThunderstorePluginDirectory)/JadeElephant.mp3;$(ThunderstorePluginDirectory)/JadeElephant.wav;$(ThunderstorePluginDirectory)/zedlish_audio.bundle"/>
 		<Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ThunderstorePluginDirectory)"/>
-		<Copy SourceFiles="$(RepositoryRoot)/Zedlish.language" DestinationFolder="$(ThunderstorePluginDirectory)"/>
+		<Copy SourceFiles="$(RepositoryRoot)/Zedlish_Base.language" DestinationFolder="$(ThunderstorePluginDirectory)"/>
+		<Copy SourceFiles="$(TargetPath);$(RepositoryRoot)/Zedlish_Base.language;$(SoundBankSource)" DestinationFolder="$(LocalModDirectory)"/>
 		<Copy SourceFiles="$(SoundBankSource)" DestinationFiles="$(TargetDir)Zedlish_Audio_Replacements.sound"/>
 		<Copy SourceFiles="$(SoundBankSource)" DestinationFiles="$(ThunderstorePluginDirectory)/Zedlish_Audio_Replacements.sound"/>
 	</Target>
