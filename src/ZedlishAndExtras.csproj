@@ -41,17 +41,33 @@
 		<PropertyGroup>
 			<RepositoryRoot>$(MSBuildProjectDirectory)/..</RepositoryRoot>
 			<ThunderstorePluginDirectory>$(RepositoryRoot)/Thunderstore/plugins</ThunderstorePluginDirectory>
-			<SoundBankSource>$(RepositoryRoot)/WwiseProject/Zedlish_Audio_Replacements/GeneratedSoundBanks/Windows/Zedlish_Audio_Replacements.bnk</SoundBankSource>
-			<LocalModDirectory>$(HOME)/.local/share/com.kesomannen.gale/riskofrain2/profiles/vanilla compat/BepInEx/plugins/Zedlish_Lang_Replacement/</LocalModDirectory>
+			<GeneratedSoundBankDirectory>$(RepositoryRoot)/WwiseProject/Zedlish_Audio_Replacements/GeneratedSoundBanks/Windows</GeneratedSoundBankDirectory>
+			<SoundBankSource>$(RepositoryRoot)/WwiseProject/Zedlish_Audio_Replacements/GeneratedSoundBanks/Windows/Zedlish_SoundBank.bnk</SoundBankSource>
+			<InitBankSource>$(GeneratedSoundBankDirectory)/Init.bnk</InitBankSource>
+			<ThunderstoreMusicDirectory>$(ThunderstorePluginDirectory)/ZedlishMusic</ThunderstoreMusicDirectory>
+			<LocalModDirectory>$(HOME)/.local/share/com.kesomannen.gale/riskofrain2/profiles/vanilla compat/BepInEx/plugins/Zedlish_Lang_Replacement</LocalModDirectory>
+			<LocalMusicDirectory>$(LocalModDirectory)/ZedlishMusic</LocalMusicDirectory>
 		</PropertyGroup>
 		<Error Condition="!Exists('$(SoundBankSource)')" Text="Required generated Wwise SoundBank not found: $(SoundBankSource)"/>
+		<Error Condition="!Exists('$(InitBankSource)')" Text="Required generated Wwise Init bank not found: $(InitBankSource)"/>
+		<ItemGroup>
+			<GildedCoastMedia Include="$(GeneratedSoundBankDirectory)/Media/*.wem"/>
+		</ItemGroup>
+		<Error Condition="'@(GildedCoastMedia)' == ''" Text="No streamed Wwise media found in $(GeneratedSoundBankDirectory)/Media"/>
 		<MakeDir Directories="$(ThunderstorePluginDirectory)"/>
-		<MakeDir Directories="$(LocalModDirectory)"/>
+		<MakeDir Directories="$(ThunderstoreMusicDirectory)/Media;$(LocalMusicDirectory)/Media"/>
+		<Delete Files="$(TargetDir)Zedlish_SoundBank.sound;$(ThunderstorePluginDirectory)/Zedlish_Audio_Replacements.sound;$(ThunderstorePluginDirectory)/Zedlish_SoundBank.sound"/>
+		<Delete Files="$(LocalModDirectory)/Zedlish_Audio_Replacements.sound"/>
 		<Delete Files="$(ThunderstorePluginDirectory)/JadeElephant.mp3;$(ThunderstorePluginDirectory)/JadeElephant.wav;$(ThunderstorePluginDirectory)/zedlish_audio.bundle"/>
 		<Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ThunderstorePluginDirectory)"/>
 		<Copy SourceFiles="$(RepositoryRoot)/Zedlish_Base.language" DestinationFolder="$(ThunderstorePluginDirectory)"/>
-		<Copy SourceFiles="$(TargetPath);$(RepositoryRoot)/Zedlish_Base.language;$(SoundBankSource)" DestinationFolder="$(LocalModDirectory)"/>
-		<Copy SourceFiles="$(SoundBankSource)" DestinationFiles="$(TargetDir)Zedlish_Audio_Replacements.sound"/>
-		<Copy SourceFiles="$(SoundBankSource)" DestinationFiles="$(ThunderstorePluginDirectory)/Zedlish_Audio_Replacements.sound"/>
+		<Copy SourceFiles="$(RepositoryRoot)/Zedlish_Quality.language" DestinationFolder="$(ThunderstorePluginDirectory)"/>
+		<Copy SourceFiles="$(TargetPath);$(RepositoryRoot)/Zedlish_Base.language;$(RepositoryRoot)/Zedlish_Quality.language" DestinationFolder="$(LocalModDirectory)"/>
+		<Copy SourceFiles="$(InitBankSource)" DestinationFiles="$(ThunderstoreMusicDirectory)/Zedlish_Init.bnk"/>
+		<Copy SourceFiles="$(InitBankSource)" DestinationFiles="$(LocalMusicDirectory)/Zedlish_Init.bnk"/>
+		<Copy SourceFiles="$(SoundBankSource)" DestinationFolder="$(ThunderstoreMusicDirectory)"/>
+		<Copy SourceFiles="$(SoundBankSource)" DestinationFolder="$(LocalMusicDirectory)"/>
+		<Copy SourceFiles="@(GildedCoastMedia)" DestinationFiles="@(GildedCoastMedia->'$(ThunderstoreMusicDirectory)/Media/%(Filename)%(Extension)')"/>
+		<Copy SourceFiles="@(GildedCoastMedia)" DestinationFiles="@(GildedCoastMedia->'$(LocalMusicDirectory)/Media/%(Filename)%(Extension)')"/>
 	</Target>
 </Project>

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using Path = System.IO.Path;
 using BepInEx;
+using BepInEx.Bootstrap;
 using Newtonsoft.Json.Linq;
 using R2API;
 using UnityEngine;
@@ -15,17 +16,45 @@ using System.Text.RegularExpressions;
 namespace ZedlishAndExtras;
 
 [BepInPlugin(PluginGUID, PluginName, PluginVersion)]
+[BepInDependency(QualityPluginGUID, BepInDependency.DependencyFlags.SoftDependency)]
 public class AudioReplacement : BaseUnityPlugin
 {
 	public const string PluginGUID = "com." + PluginAuthor + "." + PluginName;
 	public const string PluginAuthor = "Ehseezed";
 	public const string PluginName = "Zedlish_Lang_Replacement";
 	public const string PluginVersion = "0.0.3";
+	private const string QualityPluginGUID = "com.Gorakh.ItemQualities";
 
-	private const string JadeElephantGameEvent = "Play_item_use_gainArmor";
-	private const string JadeElephantReplacementEvent = "Play_JadeElephant";
 	private const string LanguageFileName = "Zedlish.language";
 	private const string BaseLanguageFileName = "Zedlish_Base.language";
+	private const string QualityLanguageFileName = "Zedlish_Quality.language";
+	private const string MusicDirectoryName = "ZedlishMusic";
+	private const string InitBankName = "Zedlish_Init";
+	private const string SoundBankName = "Zedlish_SoundBank";
+	private const string GildedCoastMusicSystemEventName = "Play_Zedlish_Music_System";
+	private const string GildedCoastDirectEventName = "Play_Zedlish_GildedCoast_Direct";
+	private const string GildedCoastTrackName = "Zedlish_GildedCoast";
+	private const uint MusicSystemStateGroupId = 792781730;
+	private const uint GameplayMusicStateId = 89505537;
+
+	private static readonly MusicScenePlaylist[] MusicPlaylists =
+	{
+		new()
+		{
+			SceneName = "goldshores",
+			VanillaWeight = 9,
+			Tracks = new[]
+			{
+				new MusicTrackOption
+				{
+					TrackName = GildedCoastTrackName,
+					Weight = 1,
+					StateGroupId = 366627692,
+					StateId = 937740440
+				}
+			}
+		}
+	};
 
 	private static readonly Regex SpecialPlaceholder = new(@"\{SPECIAL(?<index>\d+)\}", RegexOptions.Compiled);
 	private static readonly System.Random ReplacementRandom = new();
@@ -88,11 +117,176 @@ public class AudioReplacement : BaseUnityPlugin
 	};
 
 	private LanguageAPI.LanguageOverlay _languageOverlay;
+	private uint _gildedCoastPlayingId;
+	private bool _gildedCoastPostAttempted;
 
 	public void Awake()
 	{
 		On.RoR2.Util.PlaySound_string_GameObject += Util_PlaySound;
 		RoR2.Run.onRunStartGlobal += Run_onRunStartGlobal;
+		RegisterGildedCoastMusic();
+		On.RoR2.MusicController.UpdateState += MusicController_UpdateState;
+	}
+
+	public void OnDestroy()
+	{
+		On.RoR2.Util.PlaySound_string_GameObject -= Util_PlaySound;
+		RoR2.Run.onRunStartGlobal -= Run_onRunStartGlobal;
+		On.RoR2.MusicController.UpdateState -= MusicController_UpdateState;
+		StopGildedCoastMusic();
+	}
+
+	private void MusicController_UpdateState(
+		On.RoR2.MusicController.orig_UpdateState orig,
+		RoR2.MusicController self)
+	{
+		orig(self);
+
+		if (self && self.currentTrack is SoundAPI.Music.CustomMusicTrackDef track &&
+		    track.cachedName == GildedCoastTrackName)
+		{
+			if (_gildedCoastPlayingId != 0 || _gildedCoastPostAttempted)
+			{
+				return;
+			}
+
+			_gildedCoastPostAttempted = true;
+			_gildedCoastPlayingId = AkSoundEngine.PostEvent(GildedCoastDirectEventName, self.gameObject);
+			if (_gildedCoastPlayingId == 0)
+			{
+				Logger.LogError(
+					$"Could not post {GildedCoastDirectEventName} for the active {GildedCoastTrackName} track.");
+				return;
+			}
+
+			Logger.LogInfo($"Started {GildedCoastTrackName} using {GildedCoastDirectEventName}.");
+			return;
+		}
+
+		StopGildedCoastMusic();
+		_gildedCoastPostAttempted = false;
+	}
+
+	private void StopGildedCoastMusic()
+	{
+		if (_gildedCoastPlayingId == 0)
+		{
+			return;
+		}
+
+		AkSoundEngine.StopPlayingID(_gildedCoastPlayingId);
+		_gildedCoastPlayingId = 0;
+	}
+
+	private void RegisterGildedCoastMusic()
+	{
+		var sceneTracks = new Dictionary<RoR2.SceneDef, IEnumerable<SoundAPI.Music.MainAndBossTracks>>();
+		var banksFolderPath = Path.Combine(Path.GetDirectoryName(Info.Location), MusicDirectoryName);
+		var initBankPath = Path.Combine(banksFolderPath, $"{InitBankName}.bnk");
+		var soundBankPath = Path.Combine(banksFolderPath, $"{SoundBankName}.bnk");
+		if (!File.Exists(initBankPath) || !File.Exists(soundBankPath))
+		{
+			Logger.LogError(
+				$"Custom music banks were not found. Expected '{initBankPath}' and '{soundBankPath}'.");
+			return;
+		}
+
+		foreach (var playlist in MusicPlaylists)
+		{
+			if (playlist.VanillaWeight < 0)
+			{
+				Logger.LogError($"Music playlist for {playlist.SceneName} has a negative vanilla weight.");
+				continue;
+			}
+
+			var sceneDef = Resources.Load<RoR2.SceneDef>($"SceneDefs/{playlist.SceneName}");
+			if (!sceneDef)
+			{
+				Logger.LogError($"Could not load SceneDefs/{playlist.SceneName}; its custom music was not registered.");
+				continue;
+			}
+
+			var choices = new List<SoundAPI.Music.MainAndBossTracks>();
+			for (var i = 0; i < playlist.VanillaWeight; i++)
+			{
+				choices.Add(new SoundAPI.Music.MainAndBossTracks(null, null));
+			}
+
+			foreach (var trackOption in playlist.Tracks)
+			{
+				if (trackOption.Weight <= 0)
+				{
+					Logger.LogError($"Music track {trackOption.TrackName} has a non-positive weight and was skipped.");
+					continue;
+				}
+
+				var track = ScriptableObject.CreateInstance<SoundAPI.Music.CustomMusicTrackDef>();
+				track.cachedName = trackOption.TrackName;
+				track.SoundBankName = SoundBankName;
+				track.CustomStates = new List<SoundAPI.Music.CustomMusicTrackDef.CustomState>
+				{
+					new() { GroupId = trackOption.StateGroupId, StateId = trackOption.StateId },
+					new() { GroupId = MusicSystemStateGroupId, StateId = GameplayMusicStateId }
+				};
+
+				var weightedChoice = trackOption.IsBossTrack
+					? new SoundAPI.Music.MainAndBossTracks(null, track)
+					: new SoundAPI.Music.MainAndBossTracks(track, null);
+				for (var i = 0; i < trackOption.Weight; i++)
+				{
+					choices.Add(weightedChoice);
+				}
+			}
+
+			if (choices.Count == 0)
+			{
+				Logger.LogError($"Music playlist for {playlist.SceneName} has no selectable tracks.");
+				continue;
+			}
+
+			sceneTracks[sceneDef] = choices;
+		}
+
+		if (sceneTracks.Count == 0)
+		{
+			Logger.LogError("No valid custom music playlists were configured.");
+			return;
+		}
+
+		var musicData = new SoundAPI.Music.CustomMusicData
+		{
+			BepInPlugin = Info.Metadata,
+			BanksFolderPath = banksFolderPath,
+			InitBankName = InitBankName,
+			PlayMusicSystemEventName = GildedCoastMusicSystemEventName,
+			SoundBankName = SoundBankName,
+			SceneDefToTracks = sceneTracks
+		};
+
+		if (!SoundAPI.Music.Add(musicData))
+		{
+			Logger.LogError("R2API Sound rejected the Gilded Coast custom music registration.");
+			return;
+		}
+
+		Logger.LogInfo(
+			$"Registered custom music for {sceneTracks.Count} scene(s) using banks at '{banksFolderPath}'.");
+	}
+
+	private sealed class MusicScenePlaylist
+	{
+		public string SceneName;
+		public int VanillaWeight;
+		public MusicTrackOption[] Tracks;
+	}
+
+	private sealed class MusicTrackOption
+	{
+		public string TrackName;
+		public int Weight;
+		public uint StateGroupId;
+		public uint StateId;
+		public bool IsBossTrack { get; set; }
 	}
 
 	private void Run_onRunStartGlobal(RoR2.Run run)
@@ -169,27 +363,32 @@ public class AudioReplacement : BaseUnityPlugin
 					continue;
 				}
 
-				entry.Value = SpecialPlaceholder.Replace(
-					entry.Value.Value<string>(),
-					match =>
-					{
-						var index = int.Parse(match.Groups["index"].Value);
-						if (!replacements.TryGetValue(index, out var replacement))
-						{
-							throw new InvalidDataException($"No replacement group is configured for {{SPECIAL{index}}}.");
-						}
-
-						return replacement;
-					});
+				entry.Value = ReplaceSpecialPlaceholders(entry.Value.Value<string>(), replacements);
 			}
 
 			File.WriteAllText(outputLanguagePath, language.ToString());
-			LoadLanguageOverrides(outputLanguagePath);
+			LoadLanguageOverrides(outputLanguagePath, replacements);
 		}
 		catch (Exception exception)
 		{
 			Logger.LogError($"Failed to generate {LanguageFileName} from {BaseLanguageFileName}: {exception}");
 		}
+	}
+
+	private static string ReplaceSpecialPlaceholders(string value, Dictionary<int, string> replacements)
+	{
+		return SpecialPlaceholder.Replace(
+			value,
+			match =>
+			{
+				var index = int.Parse(match.Groups["index"].Value);
+				if (!replacements.TryGetValue(index, out var replacement))
+				{
+					throw new InvalidDataException($"No replacement group is configured for {{SPECIAL{index}}}.");
+				}
+
+				return replacement;
+			});
 	}
 
 	private static int GetNextReplacementChoice(int groupIndex, int choiceCount)
@@ -215,7 +414,7 @@ public class AudioReplacement : BaseUnityPlugin
 		return choices.Dequeue();
 	}
 
-	private void LoadLanguageOverrides(string languagePath)
+	private void LoadLanguageOverrides(string languagePath, Dictionary<int, string> replacements)
 	{
 		try
 		{
@@ -238,6 +437,13 @@ public class AudioReplacement : BaseUnityPlugin
 				languageOverrides[entry.Name] = entry.Value.Value<string>();
 			}
 
+			if (Chainloader.PluginInfos.ContainsKey(QualityPluginGUID))
+			{
+				LoadQualityLanguageOverrides(languageOverrides, Path.Combine(
+					Path.GetDirectoryName(languagePath),
+					QualityLanguageFileName), replacements);
+			}
+
 			var newOverlay = LanguageAPI.AddOverlay(languageOverrides, "en");
 			_languageOverlay?.Remove();
 			_languageOverlay = newOverlay;
@@ -248,16 +454,62 @@ public class AudioReplacement : BaseUnityPlugin
 		}
 	}
 
-	private static uint Util_PlaySound(
-		On.RoR2.Util.orig_PlaySound_string_GameObject orig,
-		string soundString,
-		GameObject gameObject)
+	private void LoadQualityLanguageOverrides(
+		Dictionary<string, string> languageOverrides,
+		string languagePath,
+		Dictionary<int, string> replacements)
 	{
-		if (soundString == JadeElephantGameEvent && gameObject)
+		if (!File.Exists(languagePath))
 		{
-			return orig(JadeElephantReplacementEvent, gameObject);
+			return;
 		}
 
+		try
+		{
+			var strings = JObject.Parse(File.ReadAllText(languagePath))["strings"] as JObject;
+			if (strings == null)
+			{
+				Logger.LogError($"{QualityLanguageFileName} must contain a 'strings' object.");
+				return;
+			}
+
+			foreach (var entry in strings.Properties())
+			{
+				if (entry.Value.Type != JTokenType.String)
+				{
+					Logger.LogWarning($"Skipping non-string language token {entry.Name} in {QualityLanguageFileName}.");
+					continue;
+				}
+
+				languageOverrides[entry.Name] = ReplaceSpecialPlaceholders(
+					entry.Value.Value<string>(),
+					replacements);
+			}
+		}
+		catch (Exception exception)
+		{
+			Logger.LogError($"Failed to load {QualityLanguageFileName}: {exception}");
+		}
+	}
+
+	private static uint Util_PlaySound(On.RoR2.Util.orig_PlaySound_string_GameObject orig, string soundString, GameObject gameObject)
+	{
+		int randomValue = UnityEngine.Random.Range(0, 100);
+
+		if (gameObject)
+		{
+			switch (soundString)
+			{
+				case "Play_item_use_gainArmor":
+				{
+					if (randomValue < 50)
+					{
+						return orig("Play_JadeElephant", gameObject);
+					}
+					break;
+				}
+			}
+		}
 		return orig(soundString, gameObject);
 	}
 }

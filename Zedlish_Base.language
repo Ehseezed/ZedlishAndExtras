@@ -100,8 +100,10 @@
     "MAGMAWORM_BODY_SUBTITLE": "Always Bet On",
     "ELECTRICWORM_BODY_NAME": "Pileated Snagret",
     "ELECTRICWORM_BODY_SUBTITLE": "At Least its not the Burrowing Snarrow",
-    "GILDEDWURM_BODY_NAME": "Burrowing Snnarows",
+    "GILDEDWURM_BODY_NAME": "Burrowing Snarrows",
     "ITEM_WYRMONHIT_NAME": "Sautéed Snagrets",
+    "BROTHER_BODY_LORE": "They knew to stay away from the wells - but they were just kids. And they just wanted to know.\r\n\r\nThey threw in dirt and stone and kifruit and starseed, watching as they collapsed. Thorp! The gravity wells would swallow up anything. Glass and mud and silver. Wind. Heat. Pulsar radiation.\r\n\r\nAnd when his brother wasn\u2019t watching, Mithrix would throw in snagrets. Thorp! But only when he wasn\u2019t watching. You see, his brother loved snagrets. It would make him sad. But Mithrix didn\u2019t care much about snagrets. He was just curious.\r\n\r\nBut one time, his brother was watching. And his brother loved snagrets.\r\n",
+
 
     "ITEM_FIRERING_PICKUP": "Reminds you of a particular changeling..",
     "ITEM_ICERING_PICKUP": "Reminds you of a particular half-tiefling..",
@@ -125,9 +127,7 @@
 
     "ITEM_MOVESPEEDONKILL_NAME": "Green Scrap",
     "ITEM_MOVESPEEDONKILL_PICKUP": "To be scrapped posthaste",
-
-    "BROTHER_BODY_LORE": "They knew to stay away from the wells - but they were just kids. And they just wanted to know.\r\n\r\nThey threw in dirt and stone and kifruit and starseed, watching as they collapsed. Thorp! The gravity wells would swallow up anything. Glass and mud and silver. Wind. Heat. Pulsar radiation.\r\n\r\nAnd when his brother wasn\u2019t watching, Mithrix would throw in snagrets. Thorp! But only when he wasn\u2019t watching. You see, his brother loved snagrets. It would make him sad. But Mithrix didn\u2019t care much about snagrets. He was just curious.\r\n\r\nBut one time, his brother was watching. And his brother loved snagrets.\r\n",
-
+    
     "ITEM_PRIMARYSKILLSHURIKEN_NAME": "Foolish Samurai Warrior",
     "ITEM_PRIMARYSKILLSHURIKEN_PICKUP": "Activating your Primary expels a Foolish Samurai Warrior. Recharges over time.",
     "ITEM_PRIMARYSKILLSHURIKEN_DESC": "Activating your <style=cIsUtility>Primary skill</style> also throws a <style=cIsDamage>Foolish Samurai Warrior</style> that deals <style=cIsDamage>400%</style> <style=cStack>(+100% per stack)</style> base damage. You can hold up to <style=cIsUtility>3</style> <style=cStack>(+1 per stack)</style> <style=cIsDamage>Foolish Samurai Warriors</style> which all reload over <style=cIsUtility>10</style> seconds.",
