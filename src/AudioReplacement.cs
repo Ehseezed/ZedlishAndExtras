@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Runtime.CompilerServices;
 using Path = System.IO.Path;
 using BepInEx;
 using BepInEx.Bootstrap;
@@ -22,7 +23,8 @@ public class AudioReplacement : BaseUnityPlugin
 	public const string PluginGUID = "com." + PluginAuthor + "." + PluginName;
 	public const string PluginAuthor = "Ehseezed";
 	public const string PluginName = "Zedlish_Lang_Replacement";
-	public const string PluginVersion = "0.0.3";
+	public const string PluginVersion = "0.0.5";
+	
 	private const string QualityPluginGUID = "com.Gorakh.ItemQualities";
 
 	private const string LanguageFileName = "Zedlish.language";
@@ -119,10 +121,14 @@ public class AudioReplacement : BaseUnityPlugin
 	private LanguageAPI.LanguageOverlay _languageOverlay;
 	private uint _gildedCoastPlayingId;
 	private bool _gildedCoastPostAttempted;
+	private RoR2.ItemIndex _gummyCloneIdentifierItemIndex = RoR2.ItemIndex.None;
+	private bool _gummyCloneIdentifierItemIndexResolved;
+	private readonly ConditionalWeakTable<RoR2.CharacterBody, BodyItemState> _bodyItemStates = new();
 
 	public void Awake()
 	{
 		On.RoR2.Util.PlaySound_string_GameObject += Util_PlaySound;
+		On.RoR2.CharacterBody.OnInventoryChanged += CharacterBody_OnInventoryChanged;
 		RoR2.Run.onRunStartGlobal += Run_onRunStartGlobal;
 		RegisterGildedCoastMusic();
 		On.RoR2.MusicController.UpdateState += MusicController_UpdateState;
@@ -131,14 +137,56 @@ public class AudioReplacement : BaseUnityPlugin
 	public void OnDestroy()
 	{
 		On.RoR2.Util.PlaySound_string_GameObject -= Util_PlaySound;
+		On.RoR2.CharacterBody.OnInventoryChanged -= CharacterBody_OnInventoryChanged;
 		RoR2.Run.onRunStartGlobal -= Run_onRunStartGlobal;
 		On.RoR2.MusicController.UpdateState -= MusicController_UpdateState;
 		StopGildedCoastMusic();
+		_bodyItemStates.Clear();
 	}
 
-	private void MusicController_UpdateState(
-		On.RoR2.MusicController.orig_UpdateState orig,
-		RoR2.MusicController self)
+	private void CharacterBody_OnInventoryChanged(On.RoR2.CharacterBody.orig_OnInventoryChanged orig, RoR2.CharacterBody self)
+	{
+		orig(self);
+
+		if (!self)
+		{
+			return;
+		}
+
+		if (!_gummyCloneIdentifierItemIndexResolved)
+		{
+			_gummyCloneIdentifierItemIndex = RoR2.ItemCatalog.FindItemIndex("gummycloneidentifier");
+			_gummyCloneIdentifierItemIndexResolved = true;
+			if (_gummyCloneIdentifierItemIndex == RoR2.ItemIndex.None)
+			{
+				return;
+			}
+		}
+
+		var hasItem = self.inventory && self.inventory.GetItemCountEffective(_gummyCloneIdentifierItemIndex) > 0;
+		var state = _bodyItemStates.GetValue(self, _ => new BodyItemState());
+		if (hasItem && !state.HasItem)
+		{
+			var playingId = AkSoundEngine.PostEvent("Play_GummyCloneIdentifier", self.gameObject);
+			if (playingId == 0)
+			{
+				Logger.LogError($"Could not post Play_GummyCloneIdentifier for a body granted gummycloneidentifier.");
+			}
+			else
+			{
+				Logger.LogInfo($"Played Play_GummyCloneIdentifier for a body granted gummycloneidentifier.");
+			}
+		}
+
+		state.HasItem = hasItem;
+	}
+
+	private sealed class BodyItemState
+	{
+		public bool HasItem;
+	}
+
+	private void MusicController_UpdateState(On.RoR2.MusicController.orig_UpdateState orig, RoR2.MusicController self)
 	{
 		orig(self);
 
@@ -292,9 +340,7 @@ public class AudioReplacement : BaseUnityPlugin
 	private void Run_onRunStartGlobal(RoR2.Run run)
 	{
 		var pluginDirectory = Path.GetDirectoryName(Info.Location);
-		GenerateLanguageFile(
-			Path.Combine(pluginDirectory, BaseLanguageFileName),
-			Path.Combine(pluginDirectory, LanguageFileName));
+		GenerateLanguageFile(Path.Combine(pluginDirectory, BaseLanguageFileName), Path.Combine(pluginDirectory, LanguageFileName));
 	}
 
 	private void GenerateLanguageFile(string baseLanguagePath, string outputLanguagePath)
@@ -377,18 +423,14 @@ public class AudioReplacement : BaseUnityPlugin
 
 	private static string ReplaceSpecialPlaceholders(string value, Dictionary<int, string> replacements)
 	{
-		return SpecialPlaceholder.Replace(
-			value,
-			match =>
+		return SpecialPlaceholder.Replace(value, match => { var index = int.Parse(match.Groups["index"].Value);
+			if (!replacements.TryGetValue(index, out var replacement))
 			{
-				var index = int.Parse(match.Groups["index"].Value);
-				if (!replacements.TryGetValue(index, out var replacement))
-				{
-					throw new InvalidDataException($"No replacement group is configured for {{SPECIAL{index}}}.");
-				}
+				throw new InvalidDataException($"No replacement group is configured for {{SPECIAL{index}}}.");
+			}
 
-				return replacement;
-			});
+			return replacement;
+		});
 	}
 
 	private static int GetNextReplacementChoice(int groupIndex, int choiceCount)
@@ -439,9 +481,7 @@ public class AudioReplacement : BaseUnityPlugin
 
 			if (Chainloader.PluginInfos.ContainsKey(QualityPluginGUID))
 			{
-				LoadQualityLanguageOverrides(languageOverrides, Path.Combine(
-					Path.GetDirectoryName(languagePath),
-					QualityLanguageFileName), replacements);
+				LoadQualityLanguageOverrides(languageOverrides, Path.Combine(Path.GetDirectoryName(languagePath), QualityLanguageFileName), replacements);
 			}
 
 			var newOverlay = LanguageAPI.AddOverlay(languageOverrides, "en");
@@ -481,9 +521,7 @@ public class AudioReplacement : BaseUnityPlugin
 					continue;
 				}
 
-				languageOverrides[entry.Name] = ReplaceSpecialPlaceholders(
-					entry.Value.Value<string>(),
-					replacements);
+				languageOverrides[entry.Name] = ReplaceSpecialPlaceholders(entry.Value.Value<string>(), replacements);
 			}
 		}
 		catch (Exception exception)
