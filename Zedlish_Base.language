@@ -72,7 +72,7 @@
 
     "BODY_MODIFIER_GUMMYCLONE": "Gumi {0}",
     "EQUIPMENT_GUMMYCLONE_PICKUP" : "She still talks about you, you know.",
-    "EQUIPMENT_GUMMYCLONE_DESC" : "Though be it far <style=cIsDamage>I'll mend your heart </style> My stitches will heal your scars <style=cIsHealing>And so will my light brighten your star</style>. Your truest self <style=cIsUtility>woven into a spell</style>",
+    "EQUIPMENT_GUMMYCLONE_DESC" : "Though be it far <style=cIsDamage>I'll mend your heart </style> My stitches will heal your scars <style=cIsHealing>And so will my light brighten your star.</style> Your truest self <style=cIsUtility>woven into a spell</style>",
 
     "BLOCKED_DAMAGE_HITMARKER": "This time I'm really gonna do it",
 
@@ -136,6 +136,8 @@
     "PORTAL_MYSTERYSPACE_CONTEXT": "One among you..",
     "MAP_MYSTERYSPACE_SUBTITLE" :"will shortly perish.",
 
-    "ITEM_SPEEDONPICKUP_NAME": "Shiny Acquisition Tendency"
+    "ITEM_SPEEDONPICKUP_NAME": "Shiny Acquisition Tendency",
+
+    "ITEM_HOOF_NAME": "John's Paul's Goat Hoof"
   }
 }
