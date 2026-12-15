@@ -23,7 +23,7 @@ public class AudioReplacement : BaseUnityPlugin
 	public const string PluginGUID = "com." + PluginAuthor + "." + PluginName;
 	public const string PluginAuthor = "Ehseezed";
 	public const string PluginName = "Zedlish_Lang_Replacement";
-	public const string PluginVersion = "0.0.5";
+	public const string PluginVersion = "0.0.6";
 	
 	private const string QualityPluginGUID = "com.Gorakh.ItemQualities";
 
@@ -44,7 +44,7 @@ public class AudioReplacement : BaseUnityPlugin
 		new()
 		{
 			SceneName = "goldshores",
-			VanillaWeight = 0,
+			VanillaWeight = 9,
 			Tracks = new[]
 			{
 				new MusicTrackOption
