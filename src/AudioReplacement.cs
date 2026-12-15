@@ -44,7 +44,7 @@ public class AudioReplacement : BaseUnityPlugin
 		new()
 		{
 			SceneName = "goldshores",
-			VanillaWeight = 9,
+			VanillaWeight = 0,
 			Tracks = new[]
 			{
 				new MusicTrackOption
@@ -130,6 +130,7 @@ public class AudioReplacement : BaseUnityPlugin
 		On.RoR2.Util.PlaySound_string_GameObject += Util_PlaySound;
 		On.RoR2.CharacterBody.OnInventoryChanged += CharacterBody_OnInventoryChanged;
 		RoR2.Run.onRunStartGlobal += Run_onRunStartGlobal;
+		ApplyLanguageOverrides();
 		RegisterGildedCoastMusic();
 		On.RoR2.MusicController.UpdateState += MusicController_UpdateState;
 	}
@@ -338,6 +339,11 @@ public class AudioReplacement : BaseUnityPlugin
 	}
 
 	private void Run_onRunStartGlobal(RoR2.Run run)
+	{
+		ApplyLanguageOverrides();
+	}
+
+	private void ApplyLanguageOverrides()
 	{
 		var pluginDirectory = Path.GetDirectoryName(Info.Location);
 		GenerateLanguageFile(Path.Combine(pluginDirectory, BaseLanguageFileName), Path.Combine(pluginDirectory, LanguageFileName));
