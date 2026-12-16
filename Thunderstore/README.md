@@ -6,6 +6,8 @@ Its still not worth it, even if I have now put code into this mod.
 
 The descrepincy between what takes 15 mins and 5 hours kinda pisses me off.  What do you mean that learning how to add a new track to play durring Gold coast took 5 hours but causing the gummy clones to play a sound effect took 15 minutes and setting up the spaitially aware sound was easy?  Whatever man this is stupid, I hate unity and wwise.
 
+I need to be better at finding "continuity errors" when I go and change something
+
 ## Optional Quality mod descriptions
 
 Now works with Goorakh's Quality mod
