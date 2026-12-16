@@ -23,7 +23,7 @@ public class AudioReplacement : BaseUnityPlugin
 	public const string PluginGUID = "com." + PluginAuthor + "." + PluginName;
 	public const string PluginAuthor = "Ehseezed";
 	public const string PluginName = "Zedlish_Lang_Replacement";
-	public const string PluginVersion = "0.0.6";
+	public const string PluginVersion = "0.0.7";
 	
 	private const string QualityPluginGUID = "com.Gorakh.ItemQualities";
 
@@ -184,7 +184,7 @@ public class AudioReplacement : BaseUnityPlugin
 	{
 		for (var current = target; current; current = current.parent)
 		{
-			if (current.name.IndexOf(HauntedVendingMachineName, StringComparison.OrdinalIgnoreCase) >= 0)
+			if (current.name.IndexOf(HauntedVendingMachineName, StringComparison.OrdinalIgnoreCase) >= 0 || current.name.IndexOf("VendingMachine", StringComparison.OrdinalIgnoreCase) >= 0)
 			{
 				return true;
 			}
