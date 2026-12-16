@@ -30,14 +30,22 @@ public class AudioReplacement : BaseUnityPlugin
 	private const string LanguageFileName = "Zedlish.language";
 	private const string BaseLanguageFileName = "Zedlish_Base.language";
 	private const string QualityLanguageFileName = "Zedlish_Quality.language";
+	
 	private const string MusicDirectoryName = "ZedlishMusic";
 	private const string InitBankName = "Zedlish_Init";
 	private const string SoundBankName = "Zedlish_SoundBank";
+	
 	private const string GildedCoastMusicSystemEventName = "Play_Zedlish_Music_System";
 	private const string GildedCoastDirectEventName = "Play_Zedlish_GildedCoast_Direct";
 	private const string GildedCoastTrackName = "Zedlish_GildedCoast";
 	private const uint MusicSystemStateGroupId = 792781730;
 	private const uint GameplayMusicStateId = 89505537;
+	
+	private const string HauntedVendingMachineName = "HauntedVendingMachine";
+	private const string HauntedVendingMachineSoundEventName = "Play_soda";
+	
+	private const string JadeElephantSoundEventName = "Play_JadeElephant";
+	private const string JadeElephantTrackName = "Play_item_use_gainArmor";
 
 	private static readonly MusicScenePlaylist[] MusicPlaylists =
 	{
@@ -130,6 +138,7 @@ public class AudioReplacement : BaseUnityPlugin
 		On.RoR2.Util.PlaySound_string_GameObject += Util_PlaySound;
 		On.RoR2.CharacterBody.OnInventoryChanged += CharacterBody_OnInventoryChanged;
 		RoR2.Run.onRunStartGlobal += Run_onRunStartGlobal;
+		On.RoR2.PurchaseInteraction.OnInteractionBegin += PurchaseInteraction_OnInteractionBegin;
 		ApplyLanguageOverrides();
 		RegisterGildedCoastMusic();
 		On.RoR2.MusicController.UpdateState += MusicController_UpdateState;
@@ -140,9 +149,48 @@ public class AudioReplacement : BaseUnityPlugin
 		On.RoR2.Util.PlaySound_string_GameObject -= Util_PlaySound;
 		On.RoR2.CharacterBody.OnInventoryChanged -= CharacterBody_OnInventoryChanged;
 		RoR2.Run.onRunStartGlobal -= Run_onRunStartGlobal;
+		On.RoR2.PurchaseInteraction.OnInteractionBegin -= PurchaseInteraction_OnInteractionBegin;
 		On.RoR2.MusicController.UpdateState -= MusicController_UpdateState;
 		StopGildedCoastMusic();
 		_bodyItemStates.Clear();
+	}
+
+	private void PurchaseInteraction_OnInteractionBegin(On.RoR2.PurchaseInteraction.orig_OnInteractionBegin orig, RoR2.PurchaseInteraction self, RoR2.Interactor activator)
+	{
+		orig(self, activator);
+
+		if (!self)
+			return;
+
+		if (!activator)
+			return;
+
+		if (IsHauntedVendingMachine(self.transform))
+		{
+			var playingId = AkSoundEngine.PostEvent(HauntedVendingMachineSoundEventName, self.gameObject);
+			if (playingId == 0)
+			{
+				Logger.LogError($"Could not post {HauntedVendingMachineSoundEventName} for the haunted vending machine.");
+				return;
+				
+			}
+			
+			Logger.LogInfo($"Played {HauntedVendingMachineSoundEventName} for the haunted vending machine.");
+			return;
+		}
+	}
+
+	private static bool IsHauntedVendingMachine(Transform target)
+	{
+		for (var current = target; current; current = current.parent)
+		{
+			if (current.name.IndexOf(HauntedVendingMachineName, StringComparison.OrdinalIgnoreCase) >= 0)
+			{
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	private void CharacterBody_OnInventoryChanged(On.RoR2.CharacterBody.orig_OnInventoryChanged orig, RoR2.CharacterBody self)
@@ -544,11 +592,11 @@ public class AudioReplacement : BaseUnityPlugin
 		{
 			switch (soundString)
 			{
-				case "Play_item_use_gainArmor":
+				case JadeElephantTrackName:
 				{
 					if (randomValue < 50)
 					{
-						return orig("Play_JadeElephant", gameObject);
+						return orig(JadeElephantSoundEventName, gameObject);
 					}
 					break;
 				}

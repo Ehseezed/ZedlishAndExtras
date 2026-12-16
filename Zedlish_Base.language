@@ -90,6 +90,7 @@
 
     "ELITE_MODIFIER_AURELIONITEAFFIX": "Wario {0}",
     "ELITE_MODIFIER_LIGHTNING": "Rhaikos {0}",
+    "ELITE_MODIFIER_DEATH": "Limes {0}",
 
     "OBJECTIVE_MOON_BATTERY_MISSION": "Pillar <style=cLunarObjective>Skip!</style> (0/1)",
 
@@ -103,7 +104,7 @@
     "GILDEDWURM_BODY_NAME": "Burrowing Snarrows",
     "ITEM_WYRMONHIT_NAME": "Sautéed Snagrets",
     "BROTHER_BODY_LORE": "They knew to stay away from the wells - but they were just kids. And they just wanted to know.\r\n\r\nThey threw in dirt and stone and kifruit and starseed, watching as they collapsed. Thorp! The gravity wells would swallow up anything. Glass and mud and silver. Wind. Heat. Pulsar radiation.\r\n\r\nAnd when his brother wasn\u2019t watching, Mithrix would throw in snarrows. Thorp! But only when he wasn\u2019t watching. You see, his brother loved snarrows. It would make him sad. But Mithrix didn\u2019t care much about snarrows. He was just curious.\r\n\r\nBut one time, his brother was watching. And his brother loved snarrows.\r\n",
-
+    "SCORCHLING_BODY_NAME": "Downy Snagret",
 
     "ITEM_FIRERING_PICKUP": "Reminds you of a particular changeling..",
     "ITEM_ICERING_PICKUP": "Reminds you of a particular half-tiefling..",
@@ -138,6 +139,10 @@
 
     "ITEM_SPEEDONPICKUP_NAME": "Shiny Acquisition Tendency",
 
-    "ITEM_HOOF_NAME": "John's Paul's Goat Hoof"
+    "ITEM_HOOF_NAME": "John's Paul's Goat Hoof",
+
+    "ITEM_SHOCKDAMAGEAURA_NAME": "Family Conductor",
+
+    "BELL_BODY_NAME": "Ominous Bell"
   }
 }
