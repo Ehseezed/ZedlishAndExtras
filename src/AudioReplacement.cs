@@ -10,6 +10,13 @@ using R2API;
 using UnityEngine;
 using System.Security.Permissions;
 using System.Text.RegularExpressions;
+using RiskOfOptions;
+using RiskOfOptions.Options;
+using RiskOfOptions.OptionConfigs;
+using static ZedlishAndExtras.PluginConfig;
+
+using BepInEx.Configuration;
+using HarmonyLib;
 
 [assembly: SecurityPermission(SecurityAction.RequestMinimum, SkipVerification = true)]
 [assembly: HG.Reflection.SearchableAttribute.OptInAttribute]
@@ -18,12 +25,13 @@ namespace ZedlishAndExtras;
 
 [BepInPlugin(PluginGUID, PluginName, PluginVersion)]
 [BepInDependency(QualityPluginGUID, BepInDependency.DependencyFlags.SoftDependency)]
+[BepInDependency("com.rune580.riskofoptions", BepInDependency.DependencyFlags.SoftDependency)]
 public class AudioReplacement : BaseUnityPlugin
 {
 	public const string PluginGUID = "com." + PluginAuthor + "." + PluginName;
 	public const string PluginAuthor = "Ehseezed";
 	public const string PluginName = "Zedlish_Lang_Replacement";
-	public const string PluginVersion = "0.0.7";
+	public const string PluginVersion = "0.0.8";
 	
 	private const string QualityPluginGUID = "com.Gorakh.ItemQualities";
 
@@ -46,25 +54,10 @@ public class AudioReplacement : BaseUnityPlugin
 	
 	private const string JadeElephantSoundEventName = "Play_JadeElephant";
 	private const string JadeElephantTrackName = "Play_item_use_gainArmor";
+	
+	
 
-	private static readonly MusicScenePlaylist[] MusicPlaylists =
-	{
-		new()
-		{
-			SceneName = "goldshores",
-			VanillaWeight = 9,
-			Tracks = new[]
-			{
-				new MusicTrackOption
-				{
-					TrackName = GildedCoastTrackName,
-					Weight = 1,
-					StateGroupId = 366627692,
-					StateId = 937740440
-				}
-			}
-		}
-	};
+	private static readonly MusicScenePlaylist[] MusicPlaylists = {};
 
 	private static readonly Regex SpecialPlaceholder = new(@"\{SPECIAL(?<index>\d+)\}", RegexOptions.Compiled);
 	private static readonly System.Random ReplacementRandom = new();
@@ -133,6 +126,11 @@ public class AudioReplacement : BaseUnityPlugin
 	private bool _gummyCloneIdentifierItemIndexResolved;
 	private readonly ConditionalWeakTable<RoR2.CharacterBody, BodyItemState> _bodyItemStates = new();
 
+	public AudioReplacement()
+	{
+		InitConfig();
+	}
+	
 	public void Awake()
 	{
 		On.RoR2.Util.PlaySound_string_GameObject += Util_PlaySound;
@@ -277,6 +275,22 @@ public class AudioReplacement : BaseUnityPlugin
 
 	private void RegisterGildedCoastMusic()
 	{
+		MusicPlaylists.AddItem(new MusicScenePlaylist
+		{
+			SceneName = "goldshores",
+			VanillaWeight = GildedCoastChance.Value,
+			Tracks = new[]
+			{
+				new MusicTrackOption
+				{
+					TrackName = GildedCoastTrackName,
+					Weight = EmeraldLakesideChance.Value,
+					StateGroupId = 366627692,
+					StateId = 937740440
+				}
+			}
+		});
+		
 		var sceneTracks = new Dictionary<RoR2.SceneDef, IEnumerable<SoundAPI.Music.MainAndBossTracks>>();
 		var banksFolderPath = Path.Combine(Path.GetDirectoryName(Info.Location), MusicDirectoryName);
 		var initBankPath = Path.Combine(banksFolderPath, $"{InitBankName}.bnk");
@@ -594,7 +608,7 @@ public class AudioReplacement : BaseUnityPlugin
 			{
 				case JadeElephantTrackName:
 				{
-					if (randomValue < 50)
+					if (randomValue < JadeElephantChance.Value)
 					{
 						return orig(JadeElephantSoundEventName, gameObject);
 					}
@@ -604,4 +618,49 @@ public class AudioReplacement : BaseUnityPlugin
 		}
 		return orig(soundString, gameObject);
 	}
+
+	private void InitConfig()
+	{
+		GildedCoastChance = Config.Bind<int>(
+			"Gilded Coast Music",
+			"Vanilla Weight",
+			9,
+			"The weight of the vanilla Gilded Coast music track in the random selection.  If everything is set to 0, this track will be used."
+		);
+		EmeraldLakesideChance = Config.Bind<int>(
+			"Gilded Coast Music",
+			"Emerald Lakeside Weight",
+			1,
+			"The weight of Emerald Lakeside music track in the random selection."
+		);
+		
+		JadeElephantChance = Config.Bind<int>(
+			"Jade Elephant",
+			"Replacement Chance",
+			50,
+			"The chance in 100 that the Jade Elephant will play a small segment of Emerald Lakeside Off Vocal music when used"
+		);
+
+		if (Chainloader.PluginInfos.ContainsKey("com.rune580.riskofoptions"))
+		{
+			AddConfigOptions();
+		}
+	}
+	
+	[MethodImpl(MethodImplOptions.NoInlining | MethodImplOptions.NoOptimization)]
+	private static void AddConfigOptions()
+	{
+		ModSettingsManager.AddOption(new IntFieldOption(GildedCoastChance));
+		ModSettingsManager.AddOption(new IntFieldOption(EmeraldLakesideChance));
+		ModSettingsManager.AddOption(new IntSliderOption(JadeElephantChance, new IntSliderConfig() { min = 0, max = 100 }));
+	}
+}
+
+public class PluginConfig
+{
+	public static ConfigEntry<int> 
+		GildedCoastChance,
+		EmeraldLakesideChance,
+		JadeElephantChance;
+
 }

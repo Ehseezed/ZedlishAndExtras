@@ -91,6 +91,9 @@
     "ELITE_MODIFIER_AURELIONITEAFFIX": "Wario {0}",
     "ELITE_MODIFIER_LIGHTNING": "Rhaikos {0}",
     "ELITE_MODIFIER_DEATH": "Limes {0}",
+    "ELITE_MODIFIER_HAUNTED": "Vermi {0}",
+    "ELITE_MODIFIER_BEADAFFIX": "Tumi {0}",
+    "ELITE_MODIFIER_LUNAR": "John {0}",
 
     "OBJECTIVE_MOON_BATTERY_MISSION": "Pillar <style=cLunarObjective>Skip!</style> (0/1)",
 

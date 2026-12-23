@@ -15,3 +15,8 @@ Now works with Goorakh's Quality mod
 You should play that mod and not install this one its still not worth it despite my commitment to the bit.
 
 > Let it be know that my shitposts have quality.
+
+
+## Optional Risk of Options support
+
+now you too can pick the level of torment you want to expierence
